@@ -63,6 +63,26 @@ fn the_override_changes_light_items_only() {
 }
 
 #[test]
+fn a_totem_lights_at_seven_in_either_hand_only_with_its_setting() {
+    let totem = named("minecraft:totem_of_undying");
+    assert!(LightPicker::pick(Some(&totem), None, &defaults(), true, Some(AT)).is_none());
+    let settings = LightingConfig { totem: true, ..defaults() };
+    assert_eq!(LightPicker::pick(Some(&totem), None, &settings, true, Some(AT)).unwrap().level, 7);
+    assert_eq!(LightPicker::pick(None, Some(&totem), &settings, true, Some(AT)).unwrap().level, 7);
+    assert_eq!(LightPicker::pick(Some(&block_item(14)), Some(&totem), &settings, true, Some(AT)).unwrap().level, 14);
+    assert!(LightPicker::pick(Some(&named("minecraft:stick")), None, &settings, true, Some(AT)).is_none());
+}
+
+#[test]
+fn the_override_changes_a_totem_only_with_its_setting() {
+    let totem = named("minecraft:totem_of_undying");
+    let off = LightingConfig { level_override: 5, ..defaults() };
+    assert!(LightPicker::pick(Some(&totem), None, &off, true, Some(AT)).is_none());
+    let on = LightingConfig { totem: true, ..off };
+    assert_eq!(LightPicker::pick(Some(&totem), None, &on, true, Some(AT)).unwrap().level, 5);
+}
+
+#[test]
 fn round_off_gives_the_taxicab_falloff() {
     let settings = LightingConfig { round: false, ..defaults() };
     assert_eq!(

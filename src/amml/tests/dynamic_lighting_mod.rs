@@ -1,6 +1,6 @@
 use amml_api::{LightFalloff, Vec3};
 
-use crate::support::light_rig::{EYES, GLOWSTONE, LAVA, LightRig, TORCH};
+use crate::support::light_rig::{EYES, GLOWSTONE, LAVA, LightRig, TORCH, TOTEM};
 
 const DEFAULTS: &str = "lighting {\n  enabled = true\n}\n";
 
@@ -75,6 +75,23 @@ fn the_settings_set_the_falloff_and_the_override() {
     rig.tick();
     let light = rig.game.light_source().unwrap();
     assert_eq!((light.level, light.falloff), (5, LightFalloff::Taxicab));
+}
+
+#[test]
+fn a_held_totem_gives_no_light_by_default() {
+    let rig = LightRig::new(DEFAULTS);
+    rig.hold(Some(TOTEM), None);
+    rig.tick();
+    assert_eq!(rig.game.light_source(), None);
+}
+
+#[test]
+fn the_totem_setting_lights_a_held_totem_at_seven() {
+    let rig = LightRig::new("lighting {\n  totem = true\n}\n");
+    rig.hold(None, Some(TOTEM));
+    rig.tick();
+    let light = rig.game.light_source().unwrap();
+    assert_eq!((light.level, light.block), (7, None));
 }
 
 #[test]

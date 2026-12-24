@@ -8,11 +8,13 @@ pub struct LightingConfig {
     pub round: bool,
     /// 1 to 15: held light items light at this level instead of their own; 0 uses the item level.
     pub level_override: u8,
+    /// A held totem of undying gives light; off by default.
+    pub totem: bool,
 }
 
 impl Default for LightingConfig {
     fn default() -> Self {
-        Self { enabled: true, round: true, level_override: 0 }
+        Self { enabled: true, round: true, level_override: 0, totem: false }
     }
 }
 

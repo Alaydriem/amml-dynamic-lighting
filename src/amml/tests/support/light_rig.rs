@@ -11,6 +11,8 @@ pub const GLOWSTONE: FakeItem =
     FakeItem { type_name: "minecraft:glowstone", count: 1, damage: 0, max_damage: 0, ..FakeItem::EMPTY };
 pub const LAVA: FakeItem =
     FakeItem { type_name: "minecraft:lava_bucket", count: 1, damage: 0, max_damage: 0, ..FakeItem::EMPTY };
+pub const TOTEM: FakeItem =
+    FakeItem { type_name: "minecraft:totem_of_undying", count: 1, damage: 0, max_damage: 0, ..FakeItem::EMPTY };
 pub const EYES: Vec3 = Vec3 { x: 0.5, y: 65.62, z: 0.5 };
 
 /// The mod enabled on a fake game that serves every row of its `USES`, with the mod manager provided, in a world

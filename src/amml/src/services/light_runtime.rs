@@ -172,6 +172,7 @@ impl LightRuntime {
                     ("enabled", &settings.enabled.to_string()),
                     ("round", &settings.round.to_string()),
                     ("level_override", &settings.level_override.to_string()),
+                    ("totem", &settings.totem.to_string()),
                 ],
             );
         }

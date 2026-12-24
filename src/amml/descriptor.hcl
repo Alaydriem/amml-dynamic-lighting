@@ -44,6 +44,14 @@ section "lighting" {
     default = 0
     apply   = "Live"
   }
+
+  field "lighting.totem" {
+    label   = "Totems give light"
+    help    = "On: a held totem of undying gives light at level 7"
+    kind    = "bool"
+    default = false
+    apply   = "Live"
+  }
 }
 
 section "keys" {
